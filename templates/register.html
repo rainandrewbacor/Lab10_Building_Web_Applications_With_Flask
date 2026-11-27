@@ -1,0 +1,17 @@
+<!--- Modify the Register Template Layout --->
+{% extends 'base.html' %}
+{% block content %}
+<h2>Create a New Account</h2>
+<p>Please fill in the details below:</p>
+<form method="POST">
+    {{ form.hidden_tag() }}
+    <!-- Add Default Text to Email Field -->
+    <!-- Add Class to Email Field -->
+    <!-- NOTE: for both login and register forms, placeholder MUST be replaced with 'forms.email.description' or else displaying 'Your school email address' it wont work. 
+    For this instance, there will be no change, but this will be included in the module activity report.-->
+    <!-- NOTE: default='student@tup.edu.ph' won't work as HTML ignores this value. -->
+    <div>{{ form.email.label }}<br>{{ form.email(class="input-field", default="student@tup.edu.ph", size=30) }}</div>
+    <div>{{ form.password.label }}<br>{{ form.password(size=30) }}</div>
+    <div>{{ form.submit(class="btn") }}</div>
+</form>
+{% endblock %}

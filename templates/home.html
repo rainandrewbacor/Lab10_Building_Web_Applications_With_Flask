@@ -1,0 +1,10 @@
+<!-- Add Welcome Message in Home Page-->
+{% extends 'base.html' %}
+{% block content %}
+<!-- Show Current User Email -->
+{% if current_user.is_authenticated %}
+<p>Welcome, {{ current_user.email }}</p>
+{% endif %}
+<h2>Welcome, student!</h2>
+<p>This app was built using Flask and Jinja2 templates.</p>
+{% endblock %}
