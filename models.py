@@ -8,6 +8,9 @@ class User(UserMixin, db.Model):
     id = db.Column(db.Integer, primary_key=True)
     email = db.Column(db.String(150), unique=True, nullable=False)
     password = db.Column(db.String(256), nullable=False)
+    role = db.Column(db.String(50), default="user", nullable=False)
+    image_filename = db.Column(db.String(255), nullable=True)
+    display_name = db.Column(db.String(150), nullable=False)
 
     def __repr__(self):
         return f"<User  {self.email}>"
@@ -20,4 +23,13 @@ class Student(db.Model):
 
     def __repr__(self):
         return f"<Student {self.full_name}>"
+
+class Admin(db.Model):
+    __tablename__ = 'admin'
+    id = db.Column(db.Integer, primary_key=True)
+    email = db.Column(db.String(150), unique=True, nullable=False)
+
+    def __repr__(self):
+        return f"<Student {self.full_name}>"
+    
     

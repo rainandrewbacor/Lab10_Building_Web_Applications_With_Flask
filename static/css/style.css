@@ -11,6 +11,8 @@ nav {
     background-color: #44443B;
     color: #EC7A1C;
     padding: 10px;
+    display: flex;
+    justify-content: space-between;
 }
 
 nav a {
@@ -23,6 +25,19 @@ nav a {
 nav a:hover {
     text-decoration: underline;
     color: #FFA500;
+}
+
+.nav-profile {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px
+}
+
+.nav-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
 }
 
 header {
@@ -54,3 +69,9 @@ form div {
     margin-bottom: 10px;
 }
 
+.round-image {
+    width: 150px;         /* Must match height for a true circle */
+    height: 150px;        /* Must match width for a true circle */
+    border-radius: 50%;   /* Rounds the corners into a circle */
+    object-fit: cover;  
+}

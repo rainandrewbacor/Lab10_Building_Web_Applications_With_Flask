@@ -11,15 +11,26 @@
             <h1>Activity 10 Web Flask App</h1>
         </header>
         <nav>
+            <div class="nav-left">
             <a href="{{ url_for('home') }}">Home</a>
             <a href="{{ url_for('about') }}">About</a>
             <a href="{{ url_for('contact') }}">Contact</a>
+            </div>
             {% if current_user.is_authenticated %}
-                <a href="{{ url_for('students') }}">Students</a>
+                <div class="nav-right">
+                {% set nav_pic = ('uploads/' ~ current_user.image_filename) if current_user.image_filename else 'images/TUP.png' %}
+                <a href="{{ url_for('manage_profile') }}" class="nav-profile">
+                    <img src="{{ url_for('static', filename=nav_pic)}}" alt="" class="nav-avatar">
+                    Manage Profile
+                </a>
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
                 <a href="{{ url_for('logout') }}">Logout</a>
+                </div>
             {% else %}
+                <div class="nav-right">
                 <a href="{{ url_for('login') }}">Login</a>
                 <a href="{{ url_for('register') }}">Register</a>
+                </div>
             {% endif %}
         </nav>
         <main>

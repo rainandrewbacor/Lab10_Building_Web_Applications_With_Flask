@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+{% if current_user.role == 'admin' %}
+<h2>Students List</h2>
+<div style="display: flex; align-items: center; gap: 15px;">
+{% set nav_pic = ('uploads/' ~ current_user.image_filename) if current_user.image_filename else 'images/TUP.png' %}
+<img src="{{ url_for('static', filename=nav_pic)}}" alt="" class="round-image"><h2>Logged in as: {{ current_user.display_name }}</h2>
+</div>
+<!-- Display Sttudent Count in Students Page -->
+<p>Total Students: {{ students|length }}</p>
+<form action="{{ url_for('add_student') }}" method="POST">
+    <input type="text" name="name" placeholder="Full Name" required>
+    <input type="text" name="email" placeholder="Email" required>
+    <button type="submit">Add Student</button>
+</form>
+
+<ul>
+    {% for student in students%}
+    <!-- Bold the Student Names -->
+    <li><strong>{{ student.full_name}}</strong> ({{ student.email }}) - 
+        <a href="{{ url_for('delete_student', id=student.id) }}">Delete</a>
+    </li>
+    {% endfor %}
+</ul>
+{% elif current_user.is_authenticated %}
+<h2>Students List</h2>
+<div style="display: flex; align-items: center; gap: 15px;">
+{% set nav_pic = ('uploads/' ~ current_user.image_filename) if current_user.image_filename else 'images/TUP.png' %}
+<img src="{{ url_for('static', filename=nav_pic)}}" alt="" class="round-image"><h2>Logged in as: {{ current_user.display_name }}</h2>
+</div>
+<!-- Display Sttudent Count in Students Page -->
+<p>Total Students: {{ students|length }}</p>
+<ul>
+    {% for student in students%}
+    <!-- Bold the Student Names -->
+    <li><strong>{{ student.full_name}}</strong> ({{ student.email }}) 
+    </li>
+    {% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

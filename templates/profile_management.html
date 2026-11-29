@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Name: {{ current_user.display_name }}</h2>
+<h2>Profile Picture:</h2>
+{% if current_user.image_filename %}
+    {% set pic = 'uploads/' ~ current_user.image_filename %}
+{% else %}
+    {% set pic = 'images/TUP.png' %}
+{% endif %}
+<img src="{{ url_for('static', filename=pic)}}" alt="Profile Picture" class="round-image">
+<p>Change Profile:</p>
+<form method="POST" enctype="multipart/form-data">
+    {{ form.hidden_tag() }}
+    <div>
+        {{ form.display_name.label}} 
+        {{ form.display_name(size=30) }}
+        {% for err in form.display_name.errors %}
+            <br><span style="color: red;">{{ err }}</span>
+        {% endfor %}
+    </div>
+    <div>
+        {{ form.image_filename.label }}
+        {{ form.image_filename() }}
+        {% for err in form.image_filename.errors %}
+            <br><span style="color: red;">{{ err }}</span>
+        {% endfor%}
+    </div>
+    <div>{{ form.submit() }}</div>
+</form>
+{% endblock %}

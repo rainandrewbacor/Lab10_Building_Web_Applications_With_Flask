@@ -2,9 +2,22 @@
 {% extends 'base.html' %}
 {% block content %}
 <!-- Show Current User Email -->
-{% if current_user.is_authenticated %}
-<p>Welcome, {{ current_user.email }}</p>
-{% endif %}
-<h2>Welcome, student!</h2>
+{% if current_user.role == "admin" %}
+<h2>Welcome, admin {{ current_user.display_name }}!</h2>
+<p>You can now view the dashboard.</p>
+<form action="{{ url_for('dashboard') }}">
+    <button type="submit">Dashboard</button>
+</form>
+{% elif current_user.is_authenticated %}
+<h2>Welcome,  {{ current_user.display_name }}!</h2>
 <p>This app was built using Flask and Jinja2 templates.</p>
+<p>You can now view the dashboard.</p>
+<form action="{{ url_for('dashboard') }}">
+    <button type="submit">Dashboard</button>
+</form>
+<!-- Added to fix issue of the input clashing with current user.-->
+{% else %}
+<h2>Welcome!</h2>
+<p>This app was built using Flask and Jinja2 templates.</p>
+{% endif %}
 {% endblock %}
